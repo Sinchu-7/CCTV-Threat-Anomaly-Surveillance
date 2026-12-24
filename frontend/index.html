@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CCTV Sentinel | Surveillance Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>CCTV <strong>Sentinel</strong></span>
+            </div>
+
+            <p class="menu-title">MAIN MENU</p>
+
+            <nav>
+                <a href="#" class="nav-link active">
+                    <i class="fa-solid fa-chart-line"></i>
+                    Dashboard
+                </a>
+
+                <a href="#cameras" class="nav-link">
+                    <i class="fa-solid fa-video"></i>
+                    Camera Monitoring
+                </a>
+
+                <a href="#events" class="nav-link">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    Threat Events
+                </a>
+
+                <a href="#events" class="nav-link">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    Event History
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="system-status">
+                    <span class="status-dot"></span>
+                    <span>System Monitoring</span>
+                </div>
+
+                <p>AI Surveillance System</p>
+                <p class="version">Version 1.0.0</p>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="topbar">
+
+                <div>
+                    <h1>Surveillance Dashboard</h1>
+                    <p>Monitor your security environment in real time.</p>
+                </div>
+
+                <div class="header-right">
+                    <div class="connection-status" id="connectionStatus">
+                        <span class="status-dot"></span>
+                        Checking server...
+                    </div>
+
+                    <div class="profile">
+                        <i class="fa-solid fa-user-shield"></i>
+                        <span>Administrator</span>
+                    </div>
+                </div>
+
+            </header>
+
+
+            <!-- Overview -->
+            <section class="overview">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Overview</h2>
+                        <p>Security monitoring summary</p>
+                    </div>
+
+                    <span class="live-label">
+                        <span class="status-dot"></span>
+                        LIVE MONITORING
+                    </span>
+                </div>
+
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-icon purple">
+                            <i class="fa-solid fa-video"></i>
+                        </div>
+
+                        <p>Total Cameras</p>
+                        <h2 id="cameraCount">1</h2>
+                        <span>Configured camera</span>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <i class="fa-solid fa-database"></i>
+                        </div>
+
+                        <p>Total Events</p>
+                        <h2 id="totalEvents">0</h2>
+                        <span>Recorded events</span>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <div class="stat-icon red">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+
+                        <p>Threat Events</p>
+                        <h2 id="threatEvents">0</h2>
+                        <span>Potential threat records</span>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <div class="stat-icon orange">
+                            <i class="fa-solid fa-person-running"></i>
+                        </div>
+
+                        <p>Anomaly Events</p>
+                        <h2 id="anomalyEvents">0</h2>
+                        <span>Motion anomaly records</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Camera Monitoring -->
+            <section class="content-section" id="cameras">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Camera Monitoring</h2>
+                        <p>Connected surveillance cameras</p>
+                    </div>
+
+                    <span class="camera-status">
+                        <span class="status-dot"></span>
+                        Camera 01
+                    </span>
+                </div>
+
+
+                <div class="camera-grid">
+
+                    <div class="camera-card">
+
+                        <div class="camera-placeholder">
+                            <i class="fa-solid fa-video"></i>
+                            <h3>Camera 01</h3>
+                            <p>Live video feed will appear here</p>
+                        </div>
+
+                        <div class="camera-footer">
+                            <span>CAM_01</span>
+                            <span class="online">
+                                <span class="status-dot"></span>
+                                Connected
+                            </span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Events -->
+            <section class="content-section" id="events">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Recent Surveillance Events</h2>
+                        <p>Events retrieved from the SQLite database</p>
+                    </div>
+
+                    <button class="refresh-button" onclick="loadEvents()">
+                        <i class="fa-solid fa-rotate"></i>
+                        Refresh
+                    </button>
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Event ID</th>
+                                <th>Event Type</th>
+                                <th>Camera</th>
+                                <th>Timestamp</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="eventTableBody">
+
+                            <tr>
+                                <td colspan="5" class="loading">
+                                    Loading surveillance events...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- Footer -->
+            <footer>
+                <p>
+                    © 2026 CCTV Threat & Anomaly Surveillance System.
+                    All rights reserved.
+                </p>
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

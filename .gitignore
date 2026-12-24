@@ -1,0 +1,57 @@
+
+# Python virtual environment
+venv/
+.venv/
+env/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# YOLO model weights
+*.pt
+*.pth
+*.onnx
+
+# CCTV videos
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# Generated evidence images
+backend/evidence/*
+!backend/evidence/.gitkeep
+
+# SQLite database
+*.db
+*.sqlite
+*.sqlite3
+
+# Python testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node modules
+node_modules/
+frontend/node_modules/
+
+# Build files
+dist/
+build/
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
